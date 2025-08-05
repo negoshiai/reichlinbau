@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.reichlin bau | Qualität, auf die man baut. Seit 1999.</title>
+    <meta name="description" content="Ihr kompetenter Partner in Steinen (SZ) für Umbau, Renovation, Maurerarbeiten und mehr. Wir stehen für termingerechte, saubere Ausführung und persönliche Beratung.">
+    <meta name="keywords" content="Reichlin Bau, Baugeschäft Steinen, Umbau, Renovation, Maurerarbeiten, Fassaden, Anbauten, Schwyz">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* ---------------------------------- */
+        /*          1. RESET & GLOBALS        */
+        /* ---------------------------------- */
+        :root {
+            --primary-color: #34495e; /* Deep Slate Blue */
+            --secondary-color: #bdc3c7; /* Architectural Grey */
+            --accent-color: #c0392b; /* Warm Terracotta */
+            --accent-hover-color: #e74c3c;
+            --bg-color: #ffffff;
+            --text-color: #2c3e50;
+            --light-grey-bg: #f8f9fa;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            cursor: none; /* Hide default cursor */
+        }
+        
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            pointer-events: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease-in-out, transform 0.2s ease-in-out;
+            z-index: 9999;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(192, 57, 43, 0.3); /* Terracotta transparent */
+            transition: all 0.1s ease-out;
+        }
+
+        body:hover .cursor-dot, body:hover .cursor-outline {
+            opacity: 1;
+        }
+
+        .cursor-interact {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: rgba(192, 57, 43, 0.5);
+        }
+
+        a, button {
+            cursor: none; /* Apply to interactive elements */
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.5rem; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 100px 0;
+            overflow: hidden; /* For animations */
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover-color);
+            border-color: var(--accent-hover-color);
+            transform: translateY(-3px);
+        }
+
+        /* Reveal on Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------------------------------- */
+        /*          2. HEADER & NAV           */
+        /* ---------------------------------- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            height: calc(var(--header-height) - 10px);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav__logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav__logo span {
+            color: var(--accent-color);
+        }
+
+        .nav__list {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav__link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .nav__link:hover {
+            color: var(--primary-color);
+        }
+        .nav__link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav__toggle {
+            display: none;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* ---------------------------------- */
+        /*          3. HERO SECTION           */
+        /* ---------------------------------- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            padding-top: var(--header-height);
+        }
+
+        .hero__content {
+            max-width: 800px;
+        }
+
+        .hero__content h1 {
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero__content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+        
+        .section-title-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title-line::before {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        /* ---------------------------------- */
+        /*         4. LEISTUNGEN (SERVICES)   */
+        /* ---------------------------------- */
+        .leistungen {
+            background-color: var(--light-grey-bg);
+        }
+
+        .leistungen__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: #fff;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid transparent;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-card__icon {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ---------------------------------- */
+        /*        5. WARUM WIR (WHY US)      */
+        /* ---------------------------------- */
+        .vorteil__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vorteil-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .vorteil-card__icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            flex-shrink: 0;
+            margin-top: 5px;
+            position: relative;
+        }
+
+        /* Dot Motif */
+        .vorteil-card__icon::before {
+            content: '•';
+            color: var(--secondary-color);
+            position: absolute;
+            font-size: 4rem;
+            line-height: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* ---------------------------------- */
+        /*        6. PROJEKTE (PROJECTS)      */
+        /* ---------------------------------- */
+        .projekte {
+            background-color: var(--light-grey-bg);
+        }
+
+        .projekte__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .project-card__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(52, 73, 94, 0.9), rgba(52, 73, 94, 0.1));
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-card:hover .project-card__overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .project-card h4 {
+            color: #fff;
+            margin-bottom: 0.25rem;
+            font-size: 1.2rem;
+        }
+
+        .project-card p {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+        
+        .projekte__cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* ---------------------------------- */
+        /*        7. ÜBER UNS (ABOUT US)      */
+        /* ---------------------------------- */
+        .ueber-uns__content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .ueber-uns__image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            max-height: 500px;
+            box-shadow: 10px 10px 0 var(--secondary-color);
+        }
+        
+        .ueber-uns__text h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* ---------------------------------- */
+        /*        8. KONTAKT (CONTACT)        */
+        /* ---------------------------------- */
+        .kontakt {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .kontakt h2, .kontakt h3 {
+            color: #fff;
+        }
+        
+        .kontakt__wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .kontakt__info p {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .kontakt__details li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        
+        .kontakt__details i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group input, .form-group textarea {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--secondary-color);
+            padding: 1rem;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        /* ---------------------------------- */
+        /*             9. FOOTER              */
+        /* ---------------------------------- */
+        .footer {
+            background-color: #2c3e50;
+            color: var(--secondary-color);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer__logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .footer__logo span {
+            color: var(--accent-color);
+        }
+
+        .footer__socials {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .footer__socials a {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .footer__socials a:hover {
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .footer__copyright {
+            font-size: 0.9rem;
+        }
+
+        /* ---------------------------------- */
+        /*        10. RESPONSIVE DESIGN       */
+        /* ---------------------------------- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+
+            .ueber-uns__content { grid-template-columns: 1fr; }
+            .kontakt__wrapper { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor-dot, .cursor-outline { display: none; }
+            a, button { cursor: pointer; }
+
+            .nav__list {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            }
+            .nav__list.active {
+                right: 0;
+            }
+            .nav__link {
+                color: #fff;
+                font-size: 1.5rem;
+            }
+            .nav__toggle {
+                display: block;
+                z-index: 1001;
+            }
+            .nav__toggle.active i::before {
+                content: '\e911'; /* Boxicons close icon code */
+            }
+
+            .header.scrolled { height: var(--header-height); }
+            h1 { font-size: 2.2rem; }
+            .hero__content p { font-size: 1.1rem; }
+            .projekte__grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#home" class="nav__logo">.reichlin bau<span>.</span></a>
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link">Home</a></li>
+                    <li><a href="#leistungen" class="nav__link">Leistungen</a></li>
+                    <li><a href="#projekte" class="nav__link">Projekte</a></li>
+                    <li><a href="#ueber-uns" class="nav__link">Über Uns</a></li>
+                    <li><a href="#kontakt" class="nav__link">Kontakt</a></li>
+                </ul>
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class='bx bx-menu'></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero__content reveal">
+                    <h1>Qualität, auf die man baut. Seit 1999.</h1>
+                    <p>Ihr kompetenter Partner in Steinen für Umbau, Renovation und Maurerarbeiten.</p>
+                    <a href="#kontakt" class="btn">Projekt besprechen</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LEISTUNGEN (SERVICES) ===== -->
+        <section class="leistungen" id="leistungen">
+            <div class="container">
+                <div class="reveal">
+                    <h2 class="section-title-line">Unsere Leistungen</h2>
+                    <p>Wir sind Ihr vielseitiger Ansprechpartner für Bauarbeiten aller Art – professionell und zuverlässig.</p>
+                </div>
+                <div class="leistungen__grid">
+                    <div class="service-card reveal" style="transition-delay: 0.1s;">
+                        <div class="service-card__icon"><i class='bx bx-home-heart'></i></div>
+                        <h3>Umbau & Renovationen</h3>
+                        <p>Wir modernisieren Ihre Räume und schaffen neues Wohngefühl, von Bad bis Küche.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.2s;">
+                        <div class="service-card__icon"><i class='bx bxs-building-house'></i></div>
+                        <h3>An- & Neubauten</h3>
+                        <p>Mehr Raum, mehr Wert. Wir realisieren Ihre Erweiterungspläne mit Präzision.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.3s;">
+                        <div class="service-card__icon"><i class='bx bxs-paint-roll'></i></div>
+                        <h3>Maurer- & Gipserarbeiten</h3>
+                        <p>Solide Handwerkskunst als Basis für perfekte Wände und langlebige Strukturen.</p>
+                    </div>
+                    <div class="service-card reveal" style="transition-delay: 0.4s;">
+                        <div class="service-card__icon"><i class='bx bx-grid-alt'></i></div>
+                        <h3>Plattenarbeiten & Fassaden</h3>
+                        <p>Ästhetische und funktionale Lösungen für Böden, Wände und die Gebäudehülle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WARUM WIR (WHY US) ===== -->
+        <section class="vorteile" id="warum-wir">
+            <div class="container">
+                <div class="reveal">
+                    <h2 class="section-title-line">Ihr Vorteil mit Reichlin Bau</h2>
+                    <p>Drei Gründe, warum Kunden uns seit über 20 Jahren ihr Vertrauen schenken.</p>
+                </div>
+                <div class="vorteil__grid">
+                    <div class="vorteil-card reveal" style="transition-delay: 0.1s;">
+                        <div class="vorteil-card__icon"><i class='bx bx-trophy'></i></div>
+                        <div class="vorteil-card__content">
+                            <h3>Über 20 Jahre Erfahrung</h3>
+                            <p>Seit 1999 setzen wir Bauprojekte in der Region um. Dieses Wissen ist Ihr Gewinn für ein sicheres und qualitativ hochwertiges Ergebnis.</p>
+                        </div>
+                    </div>
+                    <div class="vorteil-card reveal" style="transition-delay: 0.2s;">
+                        <div class="vorteil-card__icon"><i class='bx bx-user-voice'></i></div>
+                        <div class="vorteil-card__content">
+                            <h3>Persönliche Betreuung</h3>
+                            <p>Bei uns ist der Chef persönlich für Sie da. Wir garantieren direkte Kommunikation und eine Beratung, die auf Ihre Wünsche eingeht.</p>
+                        </div>
+                    </div>
+                    <div class="vorteil-card reveal" style="transition-delay: 0.3s;">
+                        <div class="vorteil-card__icon"><i class='bx bx-check-shield'></i></div>
+                        <div class="vorteil-card__content">
+                            <h3>Termingerecht & Sauber</h3>
+                            <p>Wir halten, was wir versprechen. Eine pünktliche und saubere Ausführung ist für uns eine Selbstverständlichkeit und unser Markenzeichen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJEKTE (PROJECTS) ===== -->
+        <section class="projekte" id="projekte">
+            <div class="container">
+                <div class="reveal">
+                    <h2 class="section-title-line">Ausgewählte Projekte</h2>
+                    <p>Unsere Arbeit spricht für sich. Sehen Sie hier eine Auswahl unserer realisierten Bauvorhaben.</p>
+                </div>
+                <div class="projekte__grid">
+                    <a href="#" class="project-card reveal" style="transition-delay: 0.1s;">
+                        <img src="https://images.unsplash.com/photo-1617103995522-8cf48a8a4e1d?q=80&w=1974&auto=format&fit=crop" alt="Modernes Badezimmer">
+                        <div class="project-card__overlay">
+                            <h4>Moderne Bad-Sanierung</h4>
+                            <p>Schwyz</p>
+                        </div>
+                    </a>
+                    <a href="#" class="project-card reveal" style="transition-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=2070&auto=format&fit=crop" alt="Offene Wohnküche">
+                        <div class="project-card__overlay">
+                            <h4>Komplettumbau Küche</h4>
+                            <p>Brunnen</p>
+                        </div>
+                    </a>
+                    <a href="#" class="project-card reveal" style="transition-delay: 0.3s;">
+                        <img src="https://images.unsplash.com/photo-1581353109311-a537f5472c67?q=80&w=1964&auto=format&fit=crop" alt="Hausfassade">
+                        <div class="project-card__overlay">
+                            <h4>Fassadensanierung & Anstrich</h4>
+                            <p>Steinen</p>
+                        </div>
+                    </a>
+                     <a href="#" class="project-card reveal" style="transition-delay: 0.4s;">
+                        <img src="https://images.unsplash.com/photo-1600607687833-22de6a7756d1?q=80&w=2070&auto=format&fit=crop" alt="Terrasse und Garten">
+                        <div class="project-card__overlay">
+                            <h4>Neugestaltung Aussenbereich</h4>
+                            <p>Goldau</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ÜBER UNS (ABOUT US) ===== -->
+        <section class="ueber-uns" id="ueber-uns">
+            <div class="container">
+                <div class="ueber-uns__content">
+                    <div class="reveal">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" alt="Team von Reichlin Bau bei der Besprechung" class="ueber-uns__image">
+                    </div>
+                    <div class="ueber-uns__text reveal" style="transition-delay: 0.2s;">
+                        <h2 class="section-title-line">Handwerk mit Geschichte</h2>
+                        <h3>Ihre Baufirma aus Steinen seit 1999.</h3>
+                        <p>Gegründet von Daniel Reichlin, steht unser Name seit über zwei Jahrzehnten für erstklassige Bauqualität in der Region. Als kleines, inhabergeführtes Unternehmen legen wir Wert auf eine enge Kundenbeziehung und flexible Lösungen.</p>
+                        <p>Unsere Philosophie ist einfach: Wir bauen so, als wäre es für uns selbst. Mit Sorgfalt, hochwertigen Materialien und einem Auge fürs Detail. Ihr Projekt ist bei uns in den besten Händen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== KONTAKT (CONTACT) ===== -->
+        <section class="kontakt" id="kontakt">
+            <div class="container">
+                <div class="kontakt__wrapper">
+                    <div class="kontakt__info reveal">
+                        <h2 class="section-title-line">Starten wir Ihr Projekt.</h2>
+                        <p>Haben Sie eine Idee oder ein konkretes Vorhaben? Kontaktieren Sie uns für eine unverbindliche Beratung. Wir freuen uns darauf, von Ihnen zu hören.</p>
+                        <ul class="kontakt__details">
+                            <li><i class='bx bxs-map'></i> <span>Musterstrasse 12, 6422 Steinen</span></li>
+                            <li><i class='bx bxs-phone'></i> <span>+41 79 123 45 67</span></li>
+                            <li><i class='bx bxs-envelope'></i> <span>info@reichlinbau.ch</span></li>
+                        </ul>
+                    </div>
+                    <form action="#" class="contact-form reveal" style="transition-delay: 0.2s;">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Ihr Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Ihre E-Mail" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Ihre Nachricht" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Anfrage senden</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#home" class="footer__logo">.reichlin bau<span>.</span></a>
+            <ul class="footer__socials">
+                <li><a href="#"><i class='bx bxl-facebook-square'></i></a></li>
+                <li><a href="#"><i class='bx bxl-instagram-alt' ></i></a></li>
+                <li><a href="#"><i class='bx bxl-linkedin-square' ></i></a></li>
+            </ul>
+            <p class="footer__copyright">&copy; <span id="year"></span> .reichlin bau. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ---------------------------------- */
+            //        1. CURSOR TRAIL EFFECT      */
+            // ---------------------------------- */
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            const interactiveElements = document.querySelectorAll('a, button');
+
+            let mouseX = 0, mouseY = 0;
+            let dotX = 0, dotY = 0;
+            let outlineX = 0, outlineY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+            
+            const animateCursor = () => {
+                // Dot animation (follows directly)
+                dotX = mouseX;
+                dotY = mouseY;
+                cursorDot.style.left = `${dotX}px`;
+                cursorDot.style.top = `${dotY}px`;
+
+                // Outline animation (lerp for smoothing/trail)
+                const speed = 0.1;
+                outlineX += (mouseX - outlineX) * speed;
+                outlineY += (mouseY - outlineY) * speed;
+                cursorOutline.style.left = `${outlineX}px`;
+                cursorOutline.style.top = `${outlineY}px`;
+                
+                requestAnimationFrame(animateCursor);
+            };
+            
+            animateCursor();
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseover', () => {
+                    cursorOutline.classList.add('cursor-interact');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOutline.classList.remove('cursor-interact');
+                });
+            });
+
+            // ---------------------------------- */
+            //      2. SCROLL REVEAL ANIMATION    */
+            // ---------------------------------- */
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+            });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // ---------------------------------- */
+            //   3. STICKY HEADER & ACTIVE LINK   */
+            // ---------------------------------- */
+            const header = document.getElementById('header');
+            const navLinks = document.querySelectorAll('.nav__link');
+            const sections = document.querySelectorAll('section[id]');
+            
+            window.addEventListener('scroll', () => {
+                // Sticky Header
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                // Active Link Highlighting
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - (header.offsetHeight + 50)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // ---------------------------------- */
+            //      4. MOBILE NAVIGATION          */
+            // ---------------------------------- */
+            const navToggle = document.getElementById('nav-toggle');
+            const navList = document.querySelector('.nav__list');
+            
+            navToggle.addEventListener('click', () => {
+                navList.classList.toggle('active');
+                navToggle.classList.toggle('active');
+            });
+
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navList.classList.remove('active');
+                    navToggle.classList.remove('active');
+                });
+            });
+
+            // ---------------------------------- */
+            //          5. FOOTER YEAR            */
+            // ---------------------------------- */
+            document.getElementById('year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
